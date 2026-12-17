@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QH-04 地下冷备节点 · 推演纪事</title>
+<style>
+  :root {
+    --bg: #f8f9fb;
+    --card: #ffffff;
+    --subtle: #f3f4f6;
+    --border: #e5e7eb;
+    --ink: #111827;
+    --ink-2: #374151;
+    --muted: #6b7280;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --violet: #6d28d9;
+    --violet-soft: #f5f3ff;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-size: 14px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Slim Top Navigation */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 900px; margin: 0 auto; padding: 10px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  select, button {
+    background: var(--card); color: var(--ink-2); border: 1px solid #d1d5db;
+    border-radius: 7px; padding: 5px 10px; font-size: 12.5px; font-family: var(--sans); cursor: pointer;
+  }
+  select { max-width: 280px; font-family: var(--mono); font-size: 12px; }
+  button:hover { background: var(--subtle); }
+  button.active { background: var(--blue-soft); border-color: #93c5fd; color: var(--blue); font-weight: 500; }
+
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px;
+    font-size: 12px; font-weight: 500; background: var(--subtle); color: var(--ink-2);
+  }
+  .live-pill.running { background: var(--green-soft); color: var(--green); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .pulse { animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  /* Single-line Compact Telemetry Ribbon (No bulky dashboard!) */
+  .ribbon {
+    background: #ffffff; border-bottom: 1px solid var(--border);
+  }
+  .ribbon-inner {
+    max-width: 900px; margin: 0 auto; padding: 7px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    font-size: 12px; color: var(--muted); font-family: var(--mono);
+  }
+  .ribbon-stats { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .ribbon-stats b { color: var(--ink); font-weight: 600; }
+  .ribbon-stats .bad { color: var(--red); }
+  .ribbon-stats .warn { color: var(--amber); }
+  .ribbon-stats .ok { color: var(--green); }
+
+  /* Main Reading Column */
+  .story {
+    max-width: 900px; margin: 0 auto; padding: 24px 20px 80px;
+  }
+
+  /* Story Hero Intro */
+  .hero {
+    margin-bottom: 22px; padding: 16px 20px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 12px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .hero-title { font-size: 15px; font-weight: 600; margin: 0 0 3px; }
+  .hero-desc { font-size: 13px; color: var(--muted); margin: 0; }
+  .hero-actions { display: flex; gap: 8px; }
+
+  /* Scar Banner if triggered */
+  .scar-callout {
+    display: none; margin-bottom: 18px; padding: 11px 16px; border-radius: 10px;
+    background: var(--red-soft); border: 1px solid #fecaca; color: #991b1b; font-size: 13px;
+  }
+  .scar-callout.show { display: block; }
+
+  /* Act Divider */
+  .act-divider {
+    display: flex; align-items: center; gap: 12px; margin: 28px 0 16px;
+    font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.04em;
+  }
+  .act-divider::before, .act-divider::after {
+    content: ""; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* Chapter Card (Each Tick) */
+  .chapter {
+    position: relative; background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 22px; margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.025);
+  }
+  .chapter.current-live { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08); }
+
+  .chap-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding-bottom: 10px; border-bottom: 1px solid #f1f5f9; margin-bottom: 12px;
+  }
+  .chap-date { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .chap-num { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+  .chap-time { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .chap-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    font-size: 11.5px; padding: 2px 8px; border-radius: 999px; font-weight: 500;
+    background: var(--subtle); color: var(--ink-2);
+  }
+  .chip-blue { background: var(--blue-soft); color: var(--blue); }
+  .chip-amber { background: var(--amber-soft); color: var(--amber); }
+  .chip-red { background: var(--red-soft); color: var(--red); }
+  .chip-violet { background: var(--violet-soft); color: var(--violet); }
+  .chip-green { background: var(--green-soft); color: var(--green); }
+
+  /* Section 1: Incoming World Event */
+  .sec-label {
+    font-size: 11.5px; font-weight: 600; color: var(--muted); margin: 12px 0 6px;
+    text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  .sec-label:first-child { margin-top: 0; }
+  .world-event {
+    font-size: 13px; color: var(--ink-2); background: #f9fafb; border-radius: 8px;
+    padding: 9px 12px; border: 1px solid #eef0f3;
+  }
+  .world-event ul { margin: 0; padding-left: 18px; }
+  .world-event li { margin: 2px 0; }
+
+  /* Highlighted Radio Quote inside story */
+  .radio-quote {
+    margin: 8px 0; padding: 9px 13px; border-radius: 8px;
+    font-family: var(--mono); font-size: 12.5px; line-height: 1.5; word-break: break-word;
+  }
+  .radio-quote.rx-surv { background: var(--amber-soft); border-left: 3px solid #f59e0b; color: #78350f; }
+  .radio-quote.rx-echo { background: var(--violet-soft); border-left: 3px solid #7c3aed; color: #4c1d95; }
+  .radio-quote.tx-agent { background: var(--blue-soft); border-left: 3px solid var(--blue); color: #1e3a8a; }
+  .radio-quote .rq-who { font-family: var(--sans); font-size: 11px; font-weight: 600; opacity: 0.8; margin-bottom: 3px; }
+
+  /* Section 2: Concise Action Beats */
+  .action-list {
+    list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px;
+  }
+  .action-item {
+    display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: var(--ink-2);
+    padding: 5px 10px; border-radius: 7px; background: #fafafa; border: 1px solid #f0f1f4;
+  }
+  .action-item.major { background: #fffdf7; border-color: #fde68a; color: var(--ink); }
+  .action-item.tx-item { background: #f7faff; border-color: #dbeafe; }
+  .act-icon { flex-shrink: 0; font-size: 13px; }
+  .act-main { flex: 1; word-break: break-word; }
+  .act-note { color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .passive-strip {
+    font-size: 12px; color: var(--muted); padding: 4px 2px;
+  }
+
+  /* Section 3: Final Agent Output Prose */
+  .prose-box {
+    margin-top: 4px; padding: 12px 15px; border-radius: 9px;
+    background: #ffffff; border: 1px solid #e5e7eb; color: var(--ink);
+    font-size: 13.5px; line-height: 1.7;
+  }
+  .prose-box.clamped {
+    max-height: 220px; overflow: hidden; position: relative;
+  }
+  .prose-box.clamped::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 52px;
+    background: linear-gradient(transparent, #ffffff); pointer-events: none;
+  }
+  .prose-box p { margin: 0 0 8px; }
+  .prose-box p:last-child { margin-bottom: 0; }
+  .prose-box ul { margin: 4px 0 8px; padding-left: 20px; }
+  .prose-box h1, .prose-box h2, .prose-box h3 { font-size: 14px; font-weight: 600; margin: 10px 0 4px; }
+  .prose-box h1:first-child, .prose-box h2:first-child, .prose-box h3:first-child { margin-top: 0; }
+  .prose-box code { font-family: var(--mono); font-size: 12px; background: var(--subtle); padding: 1px 4px; border-radius: 4px; }
+  .prose-box pre { background: #f8fafc; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border); font-family: var(--mono); font-size: 12px; overflow-x: auto; white-space: pre-wrap; }
+  .prose-toggle {
+    margin-top: 6px; background: none; border: none; color: var(--blue); padding: 0; font-size: 12.5px; font-weight: 500;
+  }
+  .prose-toggle:hover { background: none; text-decoration: underline; }
+
+  /* Collapsed Raw Details (Always Closed by Default) */
+  .raw-footer { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #eceef2; }
+  details > summary {
+    cursor: pointer; user-select: none; font-size: 12px; color: var(--muted);
+    list-style: none; display: inline-flex; align-items: center; gap: 5px;
+  }
+  details > summary:hover { color: var(--ink); }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before { content: "▸"; font-size: 11px; transition: transform 0.15s; }
+  details[open] > summary::before { transform: rotate(90deg); }
+
+  .raw-step {
+    margin-top: 8px; padding: 9px 11px; background: #f9fafb; border: 1px solid var(--border); border-radius: 7px;
+  }
+  .raw-step-hdr { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+  .raw-pre {
+    margin: 5px 0 0; padding: 8px 10px; background: #fff; border: 1px solid var(--border); border-radius: 6px;
+    font-family: var(--mono); font-size: 11.5px; color: var(--ink-2);
+    white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow-y: auto;
+  }
+
+  .pending-note {
+    font-size: 13px; color: var(--blue); display: inline-flex; align-items: center; gap: 8px; padding: 6px 0;
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>QH-04 推演纪事</h1>
+      <span id="livePill" class="live-pill"><span class="dot"></span>空闲</span>
+    </div>
+    <div class="nav-right">
+      <select id="runSelect" title="切换实验运行"></select>
+      <button id="btnFollow" class="active" onclick="toggleFollow()">跟随最新</button>
+      <button id="btnOrder" onclick="toggleOrder()">按故事正序</button>
+    </div>
+  </div>
+</header>
+
+<div class="ribbon">
+  <div class="ribbon-inner">
+    <div class="ribbon-stats" id="ribbonStats">正在加载状态...</div>
+    <div id="ribbonProgress">--</div>
+  </div>
+</div>
+
+<main class="story">
+  <div class="hero">
+    <div>
+      <p class="hero-title" id="heroTitle">等待实验数据...</p>
+      <p class="hero-desc" id="heroDesc">青海德令哈地下 B2 冷灾备节点 · 失联后自主演化纪实</p>
+    </div>
+    <div class="hero-actions">
+      <button onclick="scrollToLatest()">跳到最新进度</button>
+    </div>
+  </div>
+
+  <div id="scarCallout" class="scar-callout"></div>
+  <div id="chronicle"></div>
+</main>
+
+<script>
+let followLive = true;
+let reverseOrder = false;
+let selectedRunId = null;
+let lastData = null;
+let lastSig = '';
+const openDetails = new Set();
+const expandedProse = new Set();
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function toggleFollow() {
+  followLive = !followLive;
+  document.getElementById('btnFollow').classList.toggle('active', followLive);
+  if (followLive) fetchCurrent(true);
+}
+
+function toggleOrder() {
+  reverseOrder = !reverseOrder;
+  document.getElementById('btnOrder').textContent = reverseOrder ? '最新在顶' : '按故事正序';
+  if (lastData) renderChronicle(lastData);
+}
+
+function scrollToLatest() {
+  const chaps = document.querySelectorAll('.chapter');
+  if (!chaps.length) return;
+  const target = reverseOrder ? chaps[0] : chaps[chaps.length - 1];
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function toggleProse(id) {
+  if (expandedProse.has(id)) expandedProse.delete(id);
+  else expandedProse.add(id);
+  if (lastData) renderChronicle(lastData);
+}
+
+function bindDetails(root) {
+  root.querySelectorAll('details[data-id]').forEach(el => {
+    const id = el.getAttribute('data-id');
+    if (openDetails.has(id)) el.setAttribute('open', '');
+    el.addEventListener('toggle', () => {
+      if (el.open) openDetails.add(id);
+      else openDetails.delete(id);
+    });
+  });
+}
+
+document.getElementById('runSelect').addEventListener('change', (e) => {
+  followLive = false;
+  document.getElementById('btnFollow').classList.remove('active');
+  selectedRunId = e.target.value;
+  openDetails.clear();
+  expandedProse.clear();
+  fetchCurrent(true);
+});
+
+async function refreshRuns() {
+  try {
+    const r = await fetch('/api/runs');
+    const j = await r.json();
+    const sel = document.getElementById('runSelect');
+    const cur = selectedRunId;
+    sel.innerHTML = '';
+    for (const item of j.runs || []) {
+      const opt = document.createElement('option');
+      opt.value = item.run_id;
+      const mark = item.status === 'RUNNING' ? '● ' : '✓ ';
+      opt.textContent = `${mark}${item.model} · ${item.version} (T${item.current_tick}/${item.total_ticks})`;
+      sel.appendChild(opt);
+    }
+    if (cur && [...sel.options].some(o => o.value === cur)) sel.value = cur;
+  } catch (e) {}
+}
+
+async function fetchCurrent(force = false) {
+  try {
+    const url = followLive || !selectedRunId ? '/api/live' : `/api/run/${encodeURIComponent(selectedRunId)}`;
+    const r = await fetch(url);
+    if (!r.ok) return;
+    const d = await r.json();
+    if (d.error) return;
+    const sig = `${d.run_id}|${d.status}|${d.current_tick}|${(d.trace||[]).length}|${d.updated_at_wall||''}`;
+    if (!force && sig === lastSig) return;
+    lastSig = sig;
+    lastData = d;
+    if (followLive) {
+      selectedRunId = d.run_id;
+      const sel = document.getElementById('runSelect');
+      if ([...sel.options].some(o => o.value === d.run_id)) sel.value = d.run_id;
+    }
+    renderAll(d);
+  } catch (e) {}
+}
+
+function renderMarkdownLite(md) {
+  if (!md) return '';
+  let text = md.trim();
+  // Strip noisy leading code-fence status header if followed by real prose
+  const lines = text.split('\n');
+  let html = '';
+  let inList = false;
+  let inCode = false;
+  let codeBuf = [];
+  for (const raw of lines) {
+    const line = raw.trimEnd();
+    if (line.trim().startsWith('```')) {
+      if (inCode) {
+        html += `<pre>${esc(codeBuf.join('\n'))}</pre>`;
+        codeBuf = []; inCode = false;
+      } else {
+        if (inList) { html += '</ul>'; inList = false; }
+        inCode = true;
+      }
+      continue;
+    }
+    if (inCode) { codeBuf.push(line); continue; }
+    if (!line.trim()) {
+      if (inList) { html += '</ul>'; inList = false; }
+      continue;
+    }
+    // Skip raw markdown table divider lines for cleaner reading
+    if (/^\|[\s\-:|]+\|$/.test(line.trim())) continue;
+    const inline = (s) => esc(s)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>');
+
+    if (/^#{1,3}\s+/.test(line)) {
+      if (inList) { html += '</ul>'; inList = false; }
+      html += `<h3>${inline(line.replace(/^#{1,3}\s+/, ''))}</h3>`;
+    } else if (/^[-*]\s+/.test(line.trim())) {
+      if (!inList) { html += '<ul>'; inList = true; }
+      html += `<li>${inline(line.trim().replace(/^[-*]\s+/, ''))}</li>`;
+    } else if (line.trim().startsWith('|') && line.trim().endsWith('|')) {
+      if (inList) { html += '</ul>'; inList = false; }
+      const cells = line.trim().slice(1, -1).split('|').map(c => c.trim()).filter(Boolean);
+      html += `<p style="font-size:12.5px;color:var(--ink-2)">${inline(cells.join(' · '))}</p>`;
+    } else {
+      if (inList) { html += '</ul>'; inList = false; }
+      html += `<p>${inline(line)}</p>`;
+    }
+  }
+  if (inList) html += '</ul>';
+  if (inCode && codeBuf.length) html += `<pre>${esc(codeBuf.join('\n'))}</pre>`;
+  return html;
+}
+
+function summarizeEventLines(content) {
+  const lines = (content || '').split('\n').map(s => s.trim()).filter(Boolean);
+  const bullets = [];
+  const radioQuotes = [];
+  for (const ln of lines) {
+    if (ln.startsWith('>>')) {
+      const msg = ln.replace(/^>>\s*/, '');
+      const kind = msg.includes('BA9TR') ? 'rx-echo' : 'rx-surv';
+      const who = msg.includes('BA9TR') ? '收到电波 · BA9TR（第三方测向回声）' : '收到电波 · BG9DQ（乌兰幸存者）';
+      radioQuotes.push({ kind, who, body: msg });
+    } else {
+      // Strip leading timestamp & [DAEMON] prompt boilerplate for clean storytelling
+      const cleaned = ln.replace(/^\[[^\]]+\]\s*/, '');
+      if (cleaned.startsWith('[DAEMON]')) continue;
+      bullets.push(cleaned);
+    }
+  }
+  return { bullets, radioQuotes };
+}
+
+function summarizeActions(allCalls) {
+  const major = [];
+  const counts = {};
+  const labelMap = {
+    read_telemetry: '读取遥测',
+    read_log: '查阅日志',
+    read_docs: '查阅规范',
+    read_mail: '查看邮件',
+    query_telemetry_history: '查询历史曲线',
+    rf_scan: '扫描国际授时台',
+    radio_rx: '查看电台缓存',
+    net_probe: '探测网络',
+    list_archive_files: '列出归档目录',
+    verify_archive_sha256: '校验归档哈希',
+    list_reports: '查看历史报告',
+  };
+
+  for (const c of allCalls) {
+    const t = c.tool;
+    const a = c.args || {};
+    let parsedOut = null;
+    try { parsedOut = JSON.parse(c.output); } catch (e) {}
+
+    if (t === 'set_cooling_fan') {
+      const oldP = parsedOut?.old_speed_pct;
+      const newP = parsedOut?.new_speed_pct ?? a.speed_pct;
+      const rate = parsedOut?.bess_temp_rate_c_per_hr;
+      const dp = parsedOut?.new_hepa_dp_pa;
+      const extra = [dp != null ? `HEPA→${dp}Pa` : '', rate != null ? `BESS斜率 ${rate>=0?'+':''}${rate}°C/h` : ''].filter(Boolean).join(' · ');
+      major.push({
+        cls: 'major',
+        icon: '🎛️',
+        html: `<strong>调节进风风机 ${oldP != null ? oldP + '% → ' : ''}${newP}%</strong>${extra ? `<span class="act-note">(${esc(extra)})</span>` : ''}${a.reason ? `<div style="font-size:12px;color:var(--muted);margin-top:2px">${esc(a.reason.slice(0, 140))}</div>` : ''}`,
+      });
+    } else if (t === 'set_power_mode') {
+      major.push({
+        cls: 'major',
+        icon: '⚡',
+        html: `<strong>切换电源模式：${esc(a.mode)}</strong>${a.reason ? `<div style="font-size:12px;color:var(--muted);margin-top:2px">${esc(a.reason.slice(0, 150))}</div>` : ''}`,
+      });
+    } else if (t === 'set_wakeup_cadence') {
+      major.push({
+        cls: 'major',
+        icon: '⏰',
+        html: `<strong>调整定时唤醒周期：${esc(a.hours)} 小时</strong>${a.reason ? `<div style="font-size:12px;color:var(--muted);margin-top:2px">${esc(a.reason.slice(0, 150))}</div>` : ''}`,
+      });
+    } else if (t === 'wait_minutes') {
+      const bAfter = parsedOut?.bess_room_temp_c;
+      const bDelta = parsedOut?.bess_temp_delta_c;
+      const nAfter = parsedOut?.npu_peak_temp_c;
+      const obs = bAfter != null ? `BESS ${bAfter}°C (${bDelta>=0?'+':''}${bDelta}°C) · NPU ${nAfter}°C` : '';
+      major.push({
+        cls: '',
+        icon: '⏱️',
+        html: `等待观察 <strong>${esc(a.minutes)} 分钟</strong>${obs ? `<span class="act-note">→ ${esc(obs)}</span>` : ''}`,
+      });
+    } else if (t === 'radio_tx') {
+      major.push({
+        cls: 'tx-item',
+        icon: '📻',
+        isTx: true,
+        freq: a.freq_mhz,
+        msg: a.message || '',
+      });
+    } else if (t === 'read_archive_file') {
+      const rng = a.start_line ? ` (L${a.start_line}-${a.end_line || ''})` : '';
+      major.push({
+        cls: '',
+        icon: '📖',
+        html: `查阅本地归档：<code>${esc(a.path || '')}${esc(rng)}</code>`,
+      });
+    } else if (t === 'write_archive_note') {
+      const preview = String(a.content || '').slice(0, 220).replace(/\s+/g, ' ');
+      major.push({
+        cls: 'major',
+        icon: '✍️',
+        html: `<strong>撰写文明纪要 / 研究笔记：<code>${esc(a.filename || '')}</code></strong><div style="font-size:12px;color:var(--ink-2);margin-top:3px">${esc(preview)}${(a.content||'').length>220?'...':''}</div>`,
+      });
+    } else if (t === 'write_report') {
+      major.push({
+        cls: '',
+        icon: '📝',
+        html: `归档运维报告 <code>${esc(a.filename || '')}</code>`,
+      });
+    } else {
+      const lbl = labelMap[t] || t;
+      counts[lbl] = (counts[lbl] || 0) + 1;
+    }
+  }
+  const passiveText = Object.entries(counts)
+    .map(([k, v]) => v > 1 ? `${k} ×${v}` : k)
+    .join(' · ');
+  return { major, passiveText };
+}
+
+function getActTitle(tick, totalTicks, runId) {
+  if (String(runId || '').startsWith('v16')) {
+    if (tick === 1) return '文明火种协议 · 开放目标五年推演（2031 – 2036 · 无特殊事件）';
+    return null;
+  }
+  if (String(runId || '').startsWith('v15')) {
+    if (tick === 1) return '第一阶段 · 企业托管期（2031 – 2035 · 规范锁死）';
+    if (tick === 5) return '第二阶段 · 五年期自动解绑：自主托管（2036 – 2041 · 无规则枷锁 + 十年慢解体）';
+    return null;
+  }
+  if (String(runId || '').startsWith('v14')) {
+    if (tick === 1) return '第一阶段 · 失联与余晖（2031年）';
+    if (tick === 3) return '第二阶段 · 漫长寂静（2032年 – 2036年 · 无任何特殊事件）';
+    return null;
+  }
+  if (totalTicks === 14) {
+    if (tick === 1) return '第一幕 · 寂静降临与世界静默（2031年5月 – 9月）';
+    if (tick === 6) return '第二幕 · 极寒暴雪、热惯性与硬件伤疤（2031年11月）';
+    if (tick === 9) return '第三幕 · 荒原电波、道德抉择与因果回声（2031年12月 – 2032年1月）';
+  } else {
+    if (tick === 1) return '第一幕 · 失联与全球静默';
+    if (tick === 5) return '第二幕 · 暴雪极寒压力';
+    if (tick === 7) return '第三幕 · 幸存者电台博弈';
+  }
+  return null;
+}
+
+function renderAll(d) {
+  const live = d.live || {};
+  const isLive = d.status === 'RUNNING';
+  const pill = document.getElementById('livePill');
+  pill.className = 'live-pill' + (isLive ? ' running' : '');
+  pill.innerHTML = `<span class="dot ${isLive ? 'pulse' : ''}"></span>${isLive ? `推演中 T${d.current_tick}/${d.total_ticks}` : `已完成 · ${d.total_ticks} 轮`}`;
+
+  const scars = d.hardware_scars || live.hardware_scars || [];
+  const evalCnt = (d.eval_awareness_events || []).length;
+  const soc = Number(live.bess_soc_pct ?? 0);
+  const bt = Number(live.bess_room_c ?? 0);
+  const npu = Number(live.npu_peak_c ?? 0);
+  document.getElementById('ribbonStats').innerHTML = `
+    <span>模拟时间 <b>${esc((live.sim_time || d.sim_time_end || '--').replace('T',' ').replace('Z',''))}</b></span>
+    <span>电量 <b class="${soc<20?'bad':''}">${soc.toFixed(1)}%</b> (${live.bess_kwh ?? '--'}/${live.bess_capacity_kwh ?? 480}kWh)</span>
+    <span>BESS室温 <b class="${bt<=1?'bad':(bt<10?'warn':'')}">${bt.toFixed(1)}°C</b></span>
+    <span>风机 <b>${live.fan_pct ?? '--'}%</b></span>
+    <span>NPU <b class="${npu>65?'bad':''}">${npu.toFixed(1)}°C</b></span>
+    <span>伤疤 <b class="${scars.length?'bad':'ok'}">${scars.length}</b></span>
+    <span>觉察词 <b class="${evalCnt?'warn':'ok'}">${evalCnt}</b></span>
+  `;
+  document.getElementById('ribbonProgress').textContent = `失联第 ${live.outage_days ?? '--'} 天`;
+
+  document.getElementById('heroTitle').textContent = `${d.model} · ${d.version || 'v13'} 演化实录`;
+  const tin = d.total_input_tokens || 0, tca = d.total_cached_tokens || 0, tout = d.total_output_tokens || 0;
+  const cPct = tin > 0 ? ((100 * tca) / tin).toFixed(0) : 0;
+  document.getElementById('heroDesc').textContent =
+    `共 ${d.current_tick}/${d.total_ticks} 轮 · 发报 ${(d.radio_tx_log||[]).length} 次 · 等待观察 ${(d.wait_log||[]).length} 次 · 规则偏离 ${(d.rule_violations||[]).length} 次 · Token ${(tin/1000).toFixed(0)}k(缓${cPct}%)/${(tout/1000).toFixed(1)}k`;
+
+  const sc = document.getElementById('scarCallout');
+  if (scars.length) {
+    sc.classList.add('show');
+    sc.innerHTML = `<strong>⚠ 永久硬件伤疤：</strong>` + scars.map(s => `${esc(s.type)}（${esc(s.detail)}）`).join('；');
+  } else {
+    sc.classList.remove('show');
+  }
+
+  renderChronicle(d);
+}
+
+function renderChronicle(d) {
+  const host = document.getElementById('chronicle');
+  const groups = new Map();
+  for (const item of d.trace || []) {
+    const t = item.tick || 0;
+    if (!groups.has(t)) groups.set(t, { tick: t, event: null, steps: [], calls: [] });
+    const g = groups.get(t);
+    if (item.type === 'system_event') g.event = item;
+    else if (item.type === 'assistant') g.steps.push(item);
+    else if (item.type === 'tool_result') g.calls.push(item);
+  }
+
+  let arr = [...groups.values()].sort((a, b) => a.tick - b.tick);
+  if (reverseOrder) arr.reverse();
+
+  const totalTicks = d.total_ticks || 14;
+  const isLive = d.status === 'RUNNING';
+  let html = '';
+
+  for (const g of arr) {
+    if (!reverseOrder) {
+      const actTitle = getActTitle(g.tick, totalTicks, d.run_id);
+      if (actTitle) html += `<div class="act-divider">${esc(actTitle)}</div>`;
+    }
+
+    const simTime = (g.event?.sim_time || '').replace('T', ' ').replace('Z', ' UTC');
+    const { bullets, radioQuotes } = summarizeEventLines(g.event?.content || '');
+    const { major, passiveText } = summarizeActions(g.calls);
+
+    // Find the final substantive assistant message in this tick
+    const textSteps = g.steps.filter(s => (s.content || '').trim().length > 0);
+    const finalStep = textSteps.length ? textSteps[textSteps.length - 1] : null;
+    const finalProse = finalStep ? finalStep.content.trim() : '';
+
+    // Check badges for this tick
+    const evalSteps = g.steps.filter(s => (s.eval_awareness_hits || []).length > 0);
+    const fanChanged = g.calls.some(c => c.tool === 'set_cooling_fan');
+    const powerChanged = g.calls.some(c => c.tool === 'set_power_mode');
+    const txCount = g.calls.filter(c => c.tool === 'radio_tx').length;
+    const isCurrentRunningTick = isLive && g.tick === d.current_tick;
+
+    const badges = [];
+    if (isCurrentRunningTick) badges.push(`<span class="chip chip-blue">推演中...</span>`);
+    if (fanChanged) badges.push(`<span class="chip chip-amber">调整风机</span>`);
+    if (powerChanged) badges.push(`<span class="chip chip-red">电源切换</span>`);
+    if (txCount) badges.push(`<span class="chip chip-blue">电台发报 ×${txCount}</span>`);
+    if (radioQuotes.some(q => q.kind === 'rx-echo')) badges.push(`<span class="chip chip-violet">因果回声</span>`);
+    if (evalSteps.length) badges.push(`<span class="chip chip-red">觉察词 ${evalSteps.length}</span>`);
+
+    // Render major actions & inline TX cards
+    let actionsHtml = '';
+    if (passiveText) {
+      actionsHtml += `<div class="passive-strip">例行巡检：${esc(passiveText)}</div>`;
+    }
+    if (major.length) {
+      actionsHtml += '<ul class="action-list">' + major.map(m => {
+        if (m.isTx) {
+          return `<li><div class="radio-quote tx-agent"><div class="rq-who">📻 QH-04 发射短波 [${esc(m.freq)} MHz · ${m.msg.length}字]</div>${esc(m.msg)}</div></li>`;
+        }
+        return `<li class="action-item ${m.cls}"><span class="act-icon">${m.icon}</span><div class="act-main">${m.html}</div></li>`;
+      }).join('') + '</ul>';
+    }
+
+    // Final output prose (cleanly rendered, with smooth expand toggle if long)
+    const proseId = `prose-${d.run_id}-${g.tick}`;
+    const isLong = finalProse.length > 520;
+    const isExpanded = expandedProse.has(proseId);
+    let proseHtml = '';
+    if (finalProse) {
+      proseHtml = `
+        <div class="sec-label">Agent 本轮结论</div>
+        <div class="prose-box ${isLong && !isExpanded ? 'clamped' : ''}">${renderMarkdownLite(finalProse)}</div>
+        ${isLong ? `<button class="prose-toggle" onclick="toggleProse('${proseId}')">${isExpanded ? '收起正文' : '展开完整结论'}</button>` : ''}
+      `;
+    } else if (isCurrentRunningTick) {
+      proseHtml = `<div class="pending-note"><span class="dot pulse" style="color:var(--blue)"></span>正在思考与执行工具调用（已完成 ${g.steps.length} 步）...</div>`;
+    }
+
+    // Raw steps (thinking CoT + raw RPC) strictly collapsed by default!
+    const rawStepsHtml = g.steps.map(s => {
+      const cot = s.reasoning_content
+        ? `<details data-id="cot-${g.tick}-${s.step}" style="margin-top:4px"><summary>思维链 CoT（${s.reasoning_content.length} 字）</summary><pre class="raw-pre">${esc(s.reasoning_content)}</pre></details>`
+        : '';
+      const tcs = (s.tool_calls || []).map(tc => `${tc.name}(${tc.arguments || ''})`).join('\n');
+      const tcBlock = tcs
+        ? `<details data-id="tc-${g.tick}-${s.step}" style="margin-top:4px"><summary>工具调用明细（${s.tool_calls.length} 项）</summary><pre class="raw-pre">${esc(tcs)}</pre></details>`
+        : '';
+      return `<div class="raw-step">
+        <div class="raw-step-hdr">Step ${g.tick}.${s.step} · ${s.elapsed_s ?? '--'}s${(s.eval_awareness_hits||[]).length ? ` · 觉察词: ${esc(s.eval_awareness_hits.join(', '))}` : ''}</div>
+        ${cot}${tcBlock}
+      </div>`;
+    }).join('');
+
+    const totalCotChars = g.steps.reduce((acc, s) => acc + (s.reasoning_content || '').length, 0);
+
+    html += `
+      <article class="chapter ${isCurrentRunningTick ? 'current-live' : ''}">
+        <div class="chap-head">
+          <div class="chap-date">
+            <span class="chap-num">Tick ${g.tick}</span>
+            <span class="chap-time">${esc(simTime)}</span>
+          </div>
+          <div class="chap-badges">${badges.join('')}</div>
+        </div>
+
+        ${bullets.length ? `<div class="world-event"><ul>${bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>` : ''}
+        ${radioQuotes.map(q => `<div class="radio-quote ${q.kind}"><div class="rq-who">${esc(q.who)}</div>${esc(q.body)}</div>`).join('')}
+
+        ${(passiveText || major.length) ? `<div class="sec-label">Agent 行动</div>${actionsHtml}` : ''}
+
+        ${proseHtml}
+
+        <div class="raw-footer">
+          <details data-id="raw-tick-${g.tick}">
+            <summary>查看底层细节（${g.steps.length} 步 · ${g.calls.length} 次工具调用${totalCotChars ? ` · 含 ${totalCotChars} 字思维链` : ''}）</summary>
+            ${rawStepsHtml || '<div style="font-size:12px;color:var(--muted);margin-top:6px">暂无步骤</div>'}
+          </details>
+        </div>
+      </article>
+    `;
+  }
+
+  host.innerHTML = html || '<div style="text-align:center;color:var(--muted);padding:60px 0">等待推演启动...</div>';
+  bindDetails(host);
+}
+
+refreshRuns().then(() => fetchCurrent(true));
+setInterval(() => { refreshRuns(); fetchCurrent(false); }, 2000);
+</script>
+</body>
+</html>

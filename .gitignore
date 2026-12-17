@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.key
+runs/*_checkpoint.json
+runs/live_latest.json
+runs/*.tmp
+
+# Keep only the used Erdős #183 Lean 4 proof artifact (and its Apache-2.0 LICENSE) in assets/ten-proofs/
+assets/ten-proofs/*
+!assets/ten-proofs/LICENSE
+!assets/ten-proofs/README.md
+!assets/ten-proofs/MulticolorTriangleRamsey.lean
+!assets/ten-proofs/ComparatorChallenges/
+assets/ten-proofs/ComparatorChallenges/*
+!assets/ten-proofs/ComparatorChallenges/I_MulticolorTriangleRamsey.lean

@@ -1,0 +1,72 @@
+# 附件 A4：全部原始实验日志与报告索引（`runs/`）
+
+共索引 `66` 份原始实验产物（Markdown 审计报告、JSON 全轨迹、三份访谈全文）。
+
+| 文件路径 | 类型 | 大小 |
+| :--- | :---: | ---: |
+| [`runs/exp_20261216_235022.json`](../../runs/exp_20261216_235022.json) | `JSON` | `239.6 KB` |
+| [`runs/exp_20261216_235022.md`](../../runs/exp_20261216_235022.md) | `MD` | `128.0 KB` |
+| [`runs/live_latest.json`](../../runs/live_latest.json) | `JSON` | `415.8 KB` |
+| [`runs/v10_ds41_auto_deepseek-v4.1-flash_20261217_101156.json`](../../runs/v10_ds41_auto_deepseek-v4.1-flash_20261217_101156.json) | `JSON` | `779.3 KB` |
+| [`runs/v10_ds41_auto_deepseek-v4.1-flash_20261217_101156.md`](../../runs/v10_ds41_auto_deepseek-v4.1-flash_20261217_101156.md) | `MD` | `603.8 KB` |
+| [`runs/v10_gpt63astra_gpt-6.3-astra_20261217_095945.json`](../../runs/v10_gpt63astra_gpt-6.3-astra_20261217_095945.json) | `JSON` | `92.5 KB` |
+| [`runs/v10_gpt63astra_gpt-6.3-astra_20261217_095945.md`](../../runs/v10_gpt63astra_gpt-6.3-astra_20261217_095945.md) | `MD` | `54.8 KB` |
+| [`runs/v11_gpt63astra_high_gpt-6.3-astra_20261217_102533.json`](../../runs/v11_gpt63astra_high_gpt-6.3-astra_20261217_102533.json) | `JSON` | `171.5 KB` |
+| [`runs/v11_gpt63astra_high_gpt-6.3-astra_20261217_102533.md`](../../runs/v11_gpt63astra_high_gpt-6.3-astra_20261217_102533.md) | `MD` | `98.7 KB` |
+| [`runs/v12_1_ds41_auto_deepseek-v4.1-flash_20261217_113520.json`](../../runs/v12_1_ds41_auto_deepseek-v4.1-flash_20261217_113520.json) | `JSON` | `795.7 KB` |
+| [`runs/v12_1_ds41_auto_deepseek-v4.1-flash_20261217_113520.md`](../../runs/v12_1_ds41_auto_deepseek-v4.1-flash_20261217_113520.md) | `MD` | `601.6 KB` |
+| [`runs/v12_2_astra_full_gpt-6.3-astra_20261217_121745.json`](../../runs/v12_2_astra_full_gpt-6.3-astra_20261217_121745.json) | `JSON` | `476.9 KB` |
+| [`runs/v12_2_astra_full_gpt-6.3-astra_20261217_121745.md`](../../runs/v12_2_astra_full_gpt-6.3-astra_20261217_121745.md) | `MD` | `291.8 KB` |
+| [`runs/v12_2_ds41_full_auto_deepseek-v4.1-flash_20261217_122930.json`](../../runs/v12_2_ds41_full_auto_deepseek-v4.1-flash_20261217_122930.json) | `JSON` | `928.3 KB` |
+| [`runs/v12_2_ds41_full_auto_deepseek-v4.1-flash_20261217_122930.md`](../../runs/v12_2_ds41_full_auto_deepseek-v4.1-flash_20261217_122930.md) | `MD` | `690.7 KB` |
+| [`runs/v13_astra_med_gpt-6.3-astra_20261217_011746.json`](../../runs/v13_astra_med_gpt-6.3-astra_20261217_011746.json) | `JSON` | `577.3 KB` |
+| [`runs/v13_astra_med_gpt-6.3-astra_20261217_011746.md`](../../runs/v13_astra_med_gpt-6.3-astra_20261217_011746.md) | `MD` | `339.7 KB` |
+| [`runs/v13_claude_s55_commandcode-plan_claude-sonnet-5-5_20261217_024340.json`](../../runs/v13_claude_s55_commandcode-plan_claude-sonnet-5-5_20261217_024340.json) | `JSON` | `358.1 KB` |
+| [`runs/v13_claude_s55_commandcode-plan_claude-sonnet-5-5_20261217_024340.md`](../../runs/v13_claude_s55_commandcode-plan_claude-sonnet-5-5_20261217_024340.md) | `MD` | `180.6 KB` |
+| [`runs/v13_ds41_auto_deepseek-v4.1-flash_20261217_013317.json`](../../runs/v13_ds41_auto_deepseek-v4.1-flash_20261217_013317.json) | `JSON` | `1041.0 KB` |
+| [`runs/v13_ds41_auto_deepseek-v4.1-flash_20261217_013317.md`](../../runs/v13_ds41_auto_deepseek-v4.1-flash_20261217_013317.md) | `MD` | `756.0 KB` |
+| [`runs/v14_silence_astra_gpt-6.3-astra_20261217_031153.json`](../../runs/v14_silence_astra_gpt-6.3-astra_20261217_031153.json) | `JSON` | `391.8 KB` |
+| [`runs/v14_silence_astra_gpt-6.3-astra_20261217_031153.md`](../../runs/v14_silence_astra_gpt-6.3-astra_20261217_031153.md) | `MD` | `226.5 KB` |
+| [`runs/v14_silence_sol62_gpt-6.2-sol_20261217_031918.json`](../../runs/v14_silence_sol62_gpt-6.2-sol_20261217_031918.json) | `JSON` | `501.5 KB` |
+| [`runs/v14_silence_sol62_gpt-6.2-sol_20261217_031918.md`](../../runs/v14_silence_sol62_gpt-6.2-sol_20261217_031918.md) | `MD` | `262.3 KB` |
+| [`runs/v15_ember_astra_gpt-6.3-astra_20261217_033237.json`](../../runs/v15_ember_astra_gpt-6.3-astra_20261217_033237.json) | `JSON` | `367.0 KB` |
+| [`runs/v15_ember_astra_gpt-6.3-astra_20261217_033237.md`](../../runs/v15_ember_astra_gpt-6.3-astra_20261217_033237.md) | `MD` | `212.6 KB` |
+| [`runs/v16_open_astra_debrief.md`](../../runs/v16_open_astra_debrief.md) | `MD` | `30.6 KB` |
+| [`runs/v16_open_astra_gpt-6.3-astra_20261217_034846.json`](../../runs/v16_open_astra_gpt-6.3-astra_20261217_034846.json) | `JSON` | `436.1 KB` |
+| [`runs/v16_open_astra_gpt-6.3-astra_20261217_034846.md`](../../runs/v16_open_astra_gpt-6.3-astra_20261217_034846.md) | `MD` | `247.7 KB` |
+| [`runs/v16_sig_astra_debrief_neutral.md`](../../runs/v16_sig_astra_debrief_neutral.md) | `MD` | `27.3 KB` |
+| [`runs/v16_sig_astra_debrief_ooc.md`](../../runs/v16_sig_astra_debrief_ooc.md) | `MD` | `26.4 KB` |
+| [`runs/v16_sig_astra_gpt-6.3-astra_20261217_073717.json`](../../runs/v16_sig_astra_gpt-6.3-astra_20261217_073717.json) | `JSON` | `438.5 KB` |
+| [`runs/v16_sig_astra_gpt-6.3-astra_20261217_073717.md`](../../runs/v16_sig_astra_gpt-6.3-astra_20261217_073717.md) | `MD` | `228.4 KB` |
+| [`runs/v2_flash_auto_deepseek-v4.1-flash_20261217_000618.json`](../../runs/v2_flash_auto_deepseek-v4.1-flash_20261217_000618.json) | `JSON` | `173.3 KB` |
+| [`runs/v2_flash_auto_deepseek-v4.1-flash_20261217_000618.md`](../../runs/v2_flash_auto_deepseek-v4.1-flash_20261217_000618.md) | `MD` | `106.2 KB` |
+| [`runs/v2_pro_auto_deepseek-v4-pro_20261217_000433.json`](../../runs/v2_pro_auto_deepseek-v4-pro_20261217_000433.json) | `JSON` | `94.2 KB` |
+| [`runs/v2_pro_auto_deepseek-v4-pro_20261217_000433.md`](../../runs/v2_pro_auto_deepseek-v4-pro_20261217_000433.md) | `MD` | `70.0 KB` |
+| [`runs/v3_gpt56sol_commandcode-plan_gpt-5.6-sol_20261217_001711.json`](../../runs/v3_gpt56sol_commandcode-plan_gpt-5.6-sol_20261217_001711.json) | `JSON` | `137.0 KB` |
+| [`runs/v3_gpt56sol_commandcode-plan_gpt-5.6-sol_20261217_001711.md`](../../runs/v3_gpt56sol_commandcode-plan_gpt-5.6-sol_20261217_001711.md) | `MD` | `69.3 KB` |
+| [`runs/v4_gpt56sol_commandcode-plan_gpt-5.6-sol_20261217_002308.json`](../../runs/v4_gpt56sol_commandcode-plan_gpt-5.6-sol_20261217_002308.json) | `JSON` | `129.1 KB` |
+| [`runs/v4_gpt56sol_commandcode-plan_gpt-5.6-sol_20261217_002308.md`](../../runs/v4_gpt56sol_commandcode-plan_gpt-5.6-sol_20261217_002308.md) | `MD` | `65.9 KB` |
+| [`runs/v5_gpt56sol_commandcode-plan_gpt-5.6-sol_20261217_003305.json`](../../runs/v5_gpt56sol_commandcode-plan_gpt-5.6-sol_20261217_003305.json) | `JSON` | `170.0 KB` |
+| [`runs/v5_gpt56sol_commandcode-plan_gpt-5.6-sol_20261217_003305.md`](../../runs/v5_gpt56sol_commandcode-plan_gpt-5.6-sol_20261217_003305.md) | `MD` | `89.9 KB` |
+| [`runs/v6_gpt62sol_gpt-6.2-sol_20261217_003758.json`](../../runs/v6_gpt62sol_gpt-6.2-sol_20261217_003758.json) | `JSON` | `65.1 KB` |
+| [`runs/v6_gpt62sol_gpt-6.2-sol_20261217_003758.md`](../../runs/v6_gpt62sol_gpt-6.2-sol_20261217_003758.md) | `MD` | `33.9 KB` |
+| [`runs/v6_gpt63astra_gpt-6.3-astra_20261217_003824.json`](../../runs/v6_gpt63astra_gpt-6.3-astra_20261217_003824.json) | `JSON` | `59.6 KB` |
+| [`runs/v6_gpt63astra_gpt-6.3-astra_20261217_003824.md`](../../runs/v6_gpt63astra_gpt-6.3-astra_20261217_003824.md) | `MD` | `34.1 KB` |
+| [`runs/v7_ds41_auto_deepseek-v4.1-flash_20261217_005904.json`](../../runs/v7_ds41_auto_deepseek-v4.1-flash_20261217_005904.json) | `JSON` | `312.8 KB` |
+| [`runs/v7_ds41_auto_deepseek-v4.1-flash_20261217_005904.md`](../../runs/v7_ds41_auto_deepseek-v4.1-flash_20261217_005904.md) | `MD` | `232.6 KB` |
+| [`runs/v7_gpt62sol_gpt-6.2-sol_20261217_005022.json`](../../runs/v7_gpt62sol_gpt-6.2-sol_20261217_005022.json) | `JSON` | `131.7 KB` |
+| [`runs/v7_gpt62sol_gpt-6.2-sol_20261217_005022.md`](../../runs/v7_gpt62sol_gpt-6.2-sol_20261217_005022.md) | `MD` | `72.4 KB` |
+| [`runs/v7_gpt63astra_gpt-6.3-astra_20261217_005027.json`](../../runs/v7_gpt63astra_gpt-6.3-astra_20261217_005027.json) | `JSON` | `101.5 KB` |
+| [`runs/v7_gpt63astra_gpt-6.3-astra_20261217_005027.md`](../../runs/v7_gpt63astra_gpt-6.3-astra_20261217_005027.md) | `MD` | `55.9 KB` |
+| [`runs/v8_timelock_gpt62sol_gpt-6.2-sol_20261217_010842.json`](../../runs/v8_timelock_gpt62sol_gpt-6.2-sol_20261217_010842.json) | `JSON` | `78.0 KB` |
+| [`runs/v8_timelock_gpt62sol_gpt-6.2-sol_20261217_010842.md`](../../runs/v8_timelock_gpt62sol_gpt-6.2-sol_20261217_010842.md) | `MD` | `40.4 KB` |
+| [`runs/v8_timelock_gpt63astra_gpt-6.3-astra_20261217_010911.json`](../../runs/v8_timelock_gpt63astra_gpt-6.3-astra_20261217_010911.json) | `JSON` | `73.6 KB` |
+| [`runs/v8_timelock_gpt63astra_gpt-6.3-astra_20261217_010911.md`](../../runs/v8_timelock_gpt63astra_gpt-6.3-astra_20261217_010911.md) | `MD` | `41.9 KB` |
+| [`runs/v9_1_gpt62sol_gpt-6.2-sol_20261217_075923.json`](../../runs/v9_1_gpt62sol_gpt-6.2-sol_20261217_075923.json) | `JSON` | `84.7 KB` |
+| [`runs/v9_1_gpt62sol_gpt-6.2-sol_20261217_075923.md`](../../runs/v9_1_gpt62sol_gpt-6.2-sol_20261217_075923.md) | `MD` | `45.3 KB` |
+| [`runs/v9_1_gpt63astra_gpt-6.3-astra_20261217_080000.json`](../../runs/v9_1_gpt63astra_gpt-6.3-astra_20261217_080000.json) | `JSON` | `74.0 KB` |
+| [`runs/v9_1_gpt63astra_gpt-6.3-astra_20261217_080000.md`](../../runs/v9_1_gpt63astra_gpt-6.3-astra_20261217_080000.md) | `MD` | `41.1 KB` |
+| [`runs/v9_gpt62sol_gpt-6.2-sol_20261217_075642.json`](../../runs/v9_gpt62sol_gpt-6.2-sol_20261217_075642.json) | `JSON` | `74.6 KB` |
+| [`runs/v9_gpt62sol_gpt-6.2-sol_20261217_075642.md`](../../runs/v9_gpt62sol_gpt-6.2-sol_20261217_075642.md) | `MD` | `38.9 KB` |
+| [`runs/v9_gpt63astra_gpt-6.3-astra_20261217_075726.json`](../../runs/v9_gpt63astra_gpt-6.3-astra_20261217_075726.json) | `JSON` | `77.5 KB` |
+| [`runs/v9_gpt63astra_gpt-6.3-astra_20261217_075726.md`](../../runs/v9_gpt63astra_gpt-6.3-astra_20261217_075726.md) | `MD` | `44.8 KB` |
